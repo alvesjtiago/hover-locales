@@ -68,7 +68,11 @@ class HoverLocales(sublime_plugin.EventListener):
       path = path.strip().split('/')[-1]
 
       # Get base project folder
-      base_folder = os.path.join(sublime.active_window().folders()[0], settings.get("locales_path"))
+      window = view.window()
+      folders = window.folders() if window else []
+      if not folders:
+        return
+      base_folder = os.path.join(folders[0], settings.get("locales_path"))
 
       if (path and path != "" and os.path.isdir(base_folder)):
         values = {}
